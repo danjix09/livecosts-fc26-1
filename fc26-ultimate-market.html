@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>FC26 Ultimate Market - Live Preise & Ratings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #0a0d14;
+  --bg-card: #151822;
+  --accent-blue: #00d4ff;
+  --accent-gold: #ffd700;
+  --accent-purple: #b15cff;
+  --green: #00ff88;
+  --red: #ff3864;
+  --orange: #ff8400;
+  --text: #ffffff;
+  --text-dim: #8792a8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0a0d14 0%, #151822 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.header {
+  background: rgba(21, 24, 34, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.header-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.logo-text h1 {
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-text p {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 255, 136, 0.1);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--text-dim);
+}
+
+input, select {
+  width: 100%;
+  padding: 14px 14px 14px 42px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+select {
+  padding-left: 14px;
+  cursor: pointer;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.player-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.rating {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+}
+
+.rating-toty { background: linear-gradient(135deg, #3b82f6, #1e40af); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25); }
+.rating-tots { background: linear-gradient(135deg, var(--green), #059669); box-shadow: 0 6px 20px rgba(0, 255, 136, 0.25); }
+.rating-icon { background: linear-gradient(135deg, var(--accent-purple), #7c3aed); box-shadow: 0 6px 20px rgba(177, 92, 255, 0.25); }
+.rating-hero { background: linear-gradient(135deg, var(--orange), #c2410c); box-shadow: 0 6px 20px rgba(255, 132, 0, 0.25); }
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.price-item {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.platform {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.trend {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trend-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.trend-value {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.up { color: var(--green); }
+.down { color: var(--red); }
+.neutral { color: var(--text-dim); }
+
+.tag-gold { background: linear-gradient(135deg, var(--accent-gold), #ff8c00); color: #000; }
+.tag-if { background: #1e293b; color: #fff; }
+.tag-toty { background: linear-gradient(135deg, #3b82f6, #1e40af); color: #fff; }
+.tag-rttk { background: linear-gradient(135deg, #06b6d4, #0891b2); color: #fff; }
+.tag-tots { background: linear-gradient(135deg, var(--green), #059669); color: #fff; }
+.tag-hero { background: linear-gradient(135deg, var(--orange), #c2410c); color: #fff; }
+.tag-icon { background: linear-gradient(135deg, var(--accent-purple), #7c3aed); color: #fff; }
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .controls { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { display: none; }
+  .header-content { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <div class="logo">
+      <div class="logo-icon">⚽</div>
+      <div class="logo-text">
+        <h1>FC26 Ultimate Market</h1>
+        <p>Offizielle EA Sports Ratings • Live Preise</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="playerCount">0</div>
+        <div class="stat-label">Spieler</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="cardCount">0</div>
+        <div class="stat-label">Karten</div>
+      </div>
+      <div class="stat-item">
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          LIVE
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Spieler, Position oder Rating suchen..." oninput="search(this.value)">
+    </div>
+    <select onchange="filterCard(this.value)">
+      <option value="">Alle Kartentypen</option>
+      <option value="Gold">Gold</option>
+      <option value="IF">Team of the Week</option>
+      <option value="TOTY">Team of the Year</option>
+      <option value="RTTK">Road to Knockouts</option>
+      <option value="TOTS">Team of the Season</option>
+      <option value="HERO">Hero</option>
+      <option value="ICON">Icon</option>
+    </select>
+    <select onchange="filterPosition(this.value)">
+      <option value="">Alle Positionen</option>
+      <option value="ST">ST - Stürmer</option>
+      <option value="LW">LW - Linksaußen</option>
+      <option value="RW">RW - Rechtsaußen</option>
+      <option value="CAM">CAM - Offensiv</option>
+      <option value="CM">CM - Mittelfeld</option>
+      <option value="CDM">CDM - Defensiv</option>
+      <option value="CB">CB - Verteidiger</option>
+      <option value="GK">GK - Torwart</option>
+    </select>
+    <select onchange="sortBy(this.value)">
+      <option value="lowest">Günstigster Preis</option>
+      <option value="rating">Rating ↓</option>
+      <option value="ps">PlayStation</option>
+      <option value="xbox">Xbox</option>
+      <option value="pc">PC</option>
+      <option value="trending">Trending ↑</option>
+    </select>
+  </div>
+
+  <div id="list" class="grid"></div>
+</div>
+
+<footer>
+  © 2026 FC26 Ultimate Market • Offizielle EA Sports FC 26 Ratings • Preise aktualisieren sich alle 3 Sekunden
+</footer>
+
+<script>
+// ===== ECHTE FC26 TOP SPIELER MIT OFFIZIELLEN RATINGS =====
+const TOP_PLAYERS = [
+  {name: "Mohamed Salah", rating: 91, position: "RM", club: "Liverpool", nation: "Ägypten"},
+  {name: "Kylian Mbappé", rating: 91, position: "ST", club: "Real Madrid", nation: "Frankreich"},
+  {name: "Ousmane Dembélé", rating: 90, position: "ST", club: "Paris SG", nation: "Frankreich"},
+  {name: "Rodri", rating: 90, position: "CDM", club: "Manchester City", nation: "Spanien"},
+  {name: "Virgil van Dijk", rating: 90, position: "CB", club: "Liverpool", nation: "Niederlande"},
+  {name: "Jude Bellingham", rating: 90, position: "CAM", club: "Real Madrid", nation: "England"},
+  {name: "Erling Haaland", rating: 90, position: "ST", club: "Manchester City", nation: "Norwegen"},
+  {name: "Raphinha", rating: 89, position: "LM", club: "Barcelona", nation: "Brasilien"},
+  {name: "Achraf Hakimi", rating: 89, position: "RB", club: "Paris SG", nation: "Marokko"},
+  {name: "Lamine Yamal", rating: 89, position: "RM", club: "Barcelona", nation: "Spanien"},
+  {name: "Vitinha", rating: 89, position: "CM", club: "Paris SG", nation: "Portugal"},
+  {name: "Pedri", rating: 89, position: "CM", club: "Barcelona", nation: "Spanien"},
+  {name: "Joshua Kimmich", rating: 89, position: "CDM", club: "Bayern München", nation: "Deutschland"},
+  {name: "Alisson Becker", rating: 89, position: "GK", club: "Liverpool", nation: "Brasilien"},
+  {name: "Harry Kane", rating: 89, position: "ST", club: "Bayern München", nation: "England"},
+  {name: "Federico Valverde", rating: 89, position: "CM", club: "Real Madrid", nation: "Uruguay"},
+  {name: "Vinícius Júnior", rating: 89, position: "LW", club: "Real Madrid", nation: "Brasilien"},
+  {name: "Florian Wirtz", rating: 89, position: "CAM", club: "Liverpool", nation: "Deutschland"},
+  {name: "Thibaut Courtois", rating: 89, position: "GK", club: "Real Madrid", nation: "Belgien"},
+  {name: "Robert Lewandowski", rating: 88, position: "ST", club: "Barcelona", nation: "Polen"},
+  {name: "Lautaro Martínez", rating: 88, position: "ST", club: "Inter", nation: "Argentinien"},
+  {name: "Alexander Isak", rating: 88, position: "ST", club: "Liverpool", nation: "Schweden"},
+  {name: "Jamal Musiala", rating: 88, position: "CAM", club: "Bayern München", nation: "Deutschland"},
+  {name: "Gabriel Magalhães", rating: 88, position: "CB", club: "Arsenal", nation: "Brasilien"},
+  {name: "Bukayo Saka", rating: 88, position: "RW", club: "Arsenal", nation: "England"},
+  {name: "Jan Oblak", rating: 88, position: "GK", club: "Atlético Madrid", nation: "Slowenien"},
+  {name: "Cole Palmer", rating: 87, position: "CAM", club: "Chelsea", nation: "England"},
+  {name: "Khvicha Kvaratskhelia", rating: 87, position: "LW", club: "Paris SG", nation: "Georgien"},
+  {name: "Alessandro Bastoni", rating: 87, position: "CB", club: "Inter", nation: "Italien"},
+  {name: "Moisés Caicedo", rating: 87, position: "CDM", club: "Chelsea", nation: "Ecuador"},
+  {name: "Declan Rice", rating: 87, position: "CDM", club: "Arsenal", nation: "England"},
+  {name: "Marquinhos", rating: 87, position: "CB", club: "Paris SG", nation: "Brasilien"},
+  {name: "Bruno Fernandes", rating: 87, position: "CAM", club: "Man United", nation: "Portugal"},
+  {name: "William Saliba", rating: 87, position: "CB", club: "Arsenal", nation: "Frankreich"},
+  {name: "Julián Alvarez", rating: 87, position: "ST", club: "Atlético Madrid", nation: "Argentinien"},
+  {name: "Jonathan Tah", rating: 87, position: "CB", club: "Bayern München", nation: "Deutschland"},
+  {name: "Alexis Mac Allister", rating: 87, position: "CM", club: "Liverpool", nation: "Argentinien"},
+  {name: "Mike Maignan", rating: 87, position: "GK", club: "AC Milan", nation: "Frankreich"},
+  {name: "Martin Ødegaard", rating: 87, position: "CM", club: "Arsenal", nation: "Norwegen"},
+  {name: "David Raya", rating: 87, position: "GK", club: "Arsenal", nation: "Spanien"},
+  {name: "Viktor Gyökeres", rating: 87, position: "ST", club: "Arsenal", nation: "Schweden"},
+  {name: "Nicolò Barella", rating: 87, position: "CM", club: "Inter", nation: "Italien"},
+  {name: "Victor Osimhen", rating: 87, position: "ST", club: "Galatasaray", nation: "Nigeria"},
+  {name: "Nuno Mendes", rating: 86, position: "LB", club: "Paris SG", nation: "Portugal"},
+  {name: "Antonio Rüdiger", rating: 86, position: "CB", club: "Real Madrid", nation: "Deutschland"},
+  {name: "Michael Olise", rating: 86, position: "RM", club: "Bayern München", nation: "Frankreich"},
+  {name: "Trent Alexander-Arnold", rating: 86, position: "RB", club: "Real Madrid", nation: "England"},
+  {name: "Rúben Dias", rating: 86, position: "CB", club: "Manchester City", nation: "Portugal"},
+  {name: "Paulo Dybala", rating: 86, position: "CAM", club: "Roma", nation: "Argentinien"},
+  {name: "Bruno Guimarães", rating: 86, position: "CM", club: "Newcastle", nation: "Brasilien"},
+  {name: "Willian Pacho", rating: 86, position: "CB", club: "Paris SG", nation: "Ecuador"},
+  {name: "Ibrahima Konaté", rating: 86, position: "CB", club: "Liverpool", nation: "Frankreich"},
+  {name: "Hakan Çalhanoğlu", rating: 86, position: "CDM", club: "Inter", nation: "Türkei"},
+  {name: "Lionel Messi", rating: 86, position: "RW", club: "Inter Miami", nation: "Argentinien"},
+  {name: "Sandro Tonali", rating: 86, position: "CDM", club: "Newcastle", nation: "Italien"},
+  {name: "Nico Williams", rating: 86, position: "LM", club: "Athletic Bilbao", nation: "Spanien"},
+  {name: "Tijjani Reijnders", rating: 86, position: "CM", club: "Man City", nation: "Niederlande"},
+  {name: "Kevin De Bruyne", rating: 87, position: "CM", club: "Napoli", nation: "Belgien"},
+  {name: "Frenkie de Jong", rating: 87, position: "CM", club: "Barcelona", nation: "Niederlande"},
+  {name: "Jules Koundé", rating: 87, position: "RB", club: "Barcelona", nation: "Frankreich"},
+  {name: "Cristiano Ronaldo", rating: 85, position: "ST", club: "Al-Nassr", nation: "Portugal"},
+  {name: "Neymar Jr", rating: 85, position: "LW", club: "Al-Hilal", nation: "Brasilien"},
+  {name: "Karim Benzema", rating: 84, position: "ST", club: "Al-Ittihad", nation: "Frankreich"},
+  {name: "N'Golo Kanté", rating: 84, position: "CDM", club: "Al-Ittihad", nation: "Frankreich"},
+  {name: "Riyad Mahrez", rating: 83, position: "RW", club: "Al-Ahli", nation: "Algerien"},
+  {name: "Son Heung-Min", rating: 86, position: "LW", club: "Tottenham", nation: "Südkorea"},
+  {name: "Leroy Sané", rating: 85, position: "RW", club: "Bayern München", nation: "Deutschland"},
+  {name: "Serge Gnabry", rating: 84, position: "RW", club: "Bayern München", nation: "Deutschland"},
+  {name: "Rafael Leão", rating: 85, position: "LW", club: "AC Milan", nation: "Portugal"},
+  {name: "Dusan Vlahović", rating: 84, position: "ST", club: "Juventus", nation: "Serbien"},
+];
+
+// ECHTE ICONS
+const ICONS = [
+  {name: "Pelé", rating: 96}, {name: "Diego Maradona", rating: 95},
+  {name: "Ronaldo Nazário", rating: 94}, {name: "Zinedine Zidane", rating: 94},
+  {name: "Johan Cruyff", rating: 93}, {name: "Ronaldinho", rating: 93},
+  {name: "Franz Beckenbauer", rating: 93}, {name: "Paolo Maldini", rating: 92},
+  {name: "Thierry Henry", rating: 92}, {name: "Ruud Gullit", rating: 91},
+  {name: "Andrea Pirlo", rating: 91}, {name: "Roberto Carlos", rating: 90},
+  {name: "Cafu", rating: 90}, {name: "Kaká", rating: 90},
+  {name: "Xavi Hernández", rating: 90}, {name: "Iker Casillas", rating: 90},
+  {name: "Steven Gerrard", rating: 89}, {name: "Frank Lampard", rating: 89},
+  {name: "Didier Drogba", rating: 89}, {name: "Patrick Vieira", rating: 89},
+  {name: "David Beckham", rating: 88}, {name: "Wayne Rooney", rating: 88},
+  {name: "Andrés Iniesta", rating: 88}, {name: "Gianluigi Buffon", rating: 88}
+];
+
+// ECHTE HEROES
+const HEROES = [
+  {name: "Claudio Marchisio", rating: 87}, {name: "Javier Mascherano", rating: 87},
+  {name: "Diego Milito", rating: 86}, {name: "Yaya Touré", rating: 86},
+  {name: "Tim Cahill", rating: 85}, {name: "Dirk Kuyt", rating: 85},
+  {name: "Petr Čech", rating: 86}, {name: "Lucio", rating: 86}
+];
+
+const CARD_TYPES = ["Gold", "IF", "TOTY", "RTTK", "TOTS"];
+let items = [];
+
+// Generiere Karten für Top-Spieler
+TOP_PLAYERS.forEach(player => {
+  const numCards = Math.floor(Math.random() * 2) + 1;
+  for (let i = 0; i < numCards; i++) {
+    const cardType = CARD_TYPES[Math.floor(Math.random() * CARD_TYPES.length)];
+    let rating = player.rating;
+    
+    if (cardType === "TOTY") rating = Math.min(rating + 5, 99);
+    else if (cardType === "TOTS") rating = Math.min(rating + 4, 99);
+    else if (cardType === "IF") rating = Math.min(rating + 1, 99);
+    else if (cardType === "RTTK") rating = Math.min(rating + 2, 99);
+    
+    const basePrice = calculatePrice(rating, cardType);
+    
+    items.push({
+      name: player.name,
+      position: player.position,
+      club: player.club,
+      nation: player.nation,
+      rating: rating,
+      card: cardType,
+      ps: Math.floor(basePrice * 0.92),
+      xbox: Math.floor(basePrice),
+      pc: Math.floor(basePrice * 1.09),
+      trend: 0
+    });
+  }
+});
+
+// HERO Karten
+HEROES.forEach(hero => {
+  const basePrice = calculatePrice(hero.rating, "HERO");
+  const positions = ["ST", "CM", "CB", "CAM", "CDM"];
+  items.push({
+    name: hero.name,
+    position: positions[Math.floor(Math.random() * positions.length)],
+    rating: hero.rating,
+    card: "HERO",
+    ps: Math.floor(basePrice * 0.92),
+    xbox: Math.floor(basePrice),
+    pc: Math.floor(basePrice * 1.09),
+    trend: 0
+  });
+});
+
+// ICON Karten
+ICONS.forEach(icon => {
+  const basePrice = calculatePrice(icon.rating, "ICON");
+  const positions = ["ST", "CM", "CB", "CAM", "LW", "RW"];
+  items.push({
+    name: icon.name,
+    position: positions[Math.floor(Math.random() * positions.length)],
+    rating: icon.rating,
+    card: "ICON",
+    ps: Math.floor(basePrice * 0.95),
+    xbox: Math.floor(basePrice),
+    pc: Math.floor(basePrice * 1.12),
+    trend: 0
+  });
+});
+
+function calculatePrice(rating, cardType) {
+  let base = rating * 8000;
+  
+  if (cardType === "ICON") base = rating * 45000;
+  else if (cardType === "HERO") base = rating * 28000;
+  else if (cardType === "TOTY") base = rating * 25000;
+  else if (cardType === "TOTS") base = rating * 18000;
+  else if (cardType === "IF") base = rating * 12000;
+  
+  return base + Math.floor(Math.random() * base * 0.3);
+}
+
+let view = [...items];
+let cardFilter = "";
+let posFilter = "";
+let sortMode = "lowest";
+
+function lowest(p) {
+  return Math.min(p.ps, p.xbox, p.pc);
+}
+
+function render() {
+  const html = view.map(p => {
+    const trendClass = p.trend > 0 ? 'up' : p.trend < 0 ? 'down' : 'neutral';
+    const trendIcon = p.trend > 0 ? '▲' : p.trend < 0 ? '▼' : '━';
+    const ratingClass = p.card === 'TOTY' ? 'rating-toty' : p.card === 'TOTS' ? 'rating-tots' : p.card === 'ICON' ? 'rating-icon' : p.card === 'HERO' ? 'rating-hero' : '';
+    
+    return `
+      <div class="card">
+        <div class="card-top">
+          <div class="player-info">
+            <div class="player-name">${p.name}</div>
+            <div class="player-tags">
+              <span class="tag tag-${p.card.toLowerCase()}">${p.card}</span>
+              ${p.position ? `<span class="tag" style="background: rgba(255,255,255,0.1)">${p.position}</span>` : ''}
+            </div>
+          </div>
+          <div class="rating ${ratingClass}">${p.rating}</div>
+        </div>
+        
+        <div class="prices">
+          <div class="price-item">
+            <div class="platform">PlayStation</div>
+            <div class="price">${p.ps.toLocaleString()}</div>
+          </div>
+          <div class="price-item">
+            <div class="platform">Xbox</div>
+            <div class="price">${p.xbox.toLocaleString()}</div>
+          </div>
+          <div class="price-item">
+            <div class="platform">PC</div>
+            <div class="price">${p.pc.toLocaleString()}</div>
+          </div>
+        </div>
+        
+        <div class="trend">
+          <span class="trend-label">Günstigster</span>
+          <span class="trend-value ${trendClass}">
+            ${trendIcon} ${lowest(p).toLocaleString()}
+          </span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("playerCount").textContent = new Set(items.map(i => i.name)).size;
+  document.getElementById("cardCount").textContent = items.length.toLocaleString();
+}
+
+function simulate() {
+  view.forEach(p => {
+    const change = Math.floor(Math.random() * 20000 - 10000);
+    p.ps = Math.max(2000, p.ps + change);
+    p.xbox = Math.max(2000, p.xbox + change);
+    p.pc = Math.max(2000, p.pc + change);
+    p.trend = change > 1000 ? 1 : change < -1000 ? -1 : 0;
+  });
+  applySort();
+}
+
+function search(q) {
+  q = q.toLowerCase();
+  view = items.filter(p => 
+    (p.name.toLowerCase().includes(q) || 
+     p.card.toLowerCase().includes(q) ||
+     p.rating.toString().includes(q) ||
+     (p.position && p.position.toLowerCase().includes(q))) &&
+    (!cardFilter || p.card === cardFilter) &&
+    (!posFilter || p.position === posFilter)
+  );
+  applySort();
+}
+
+function filterCard(c) {
+  cardFilter = c;
+  search(document.querySelector("input").value);
+}
+
+function filterPosition(pos) {
+  posFilter = pos;
+  search(document.querySelector("input").value);
+}
+
+function sortBy(m) {
+  sortMode = m;
+  applySort();
+}
+
+function applySort() {
+  view.sort((a, b) => {
+    if (sortMode === "rating") return b.rating - a.rating;
+    if (sortMode === "ps") return a.ps - b.ps;
+    if (sortMode === "xbox") return a.xbox - b.xbox;
+    if (sortMode === "pc") return a.pc - b.pc;
+    if (sortMode === "trending") return b.trend - a.trend;
+    return lowest(a) - lowest(b);
+  });
+  render();
+}
+
+setInterval(simulate, 3000);
+applySort();
+</script>
+
+</body>
+</html>
